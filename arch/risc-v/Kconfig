@@ -495,6 +495,13 @@ config ARCH_CHIP_RP23XX_RV
 	---help---
 		Raspberry Pi RP23XX architectures (RISC-V dual Hazard3).
 
+config ARCH_CHIP_NRM
+	bool "NRM"
+	select ARCH_RV64
+	select LIBC_ATOMIC_IRQ
+	---help---
+		NRM 64-bit RISC-V processor.
+
 config ARCH_CHIP_RISCV_CUSTOM
 	bool "Custom RISC-V chip"
 	select ARCH_CHIP_CUSTOM
@@ -683,6 +690,7 @@ config ARCH_CHIP
 	default "allwinner-d1"          if ARCH_CHIP_ALLWINNER_D1
 	default "eic7700x"              if ARCH_CHIP_EIC7700X
 	default "rp23xx-rv"             if ARCH_CHIP_RP23XX_RV
+	default "nrm"                   if ARCH_CHIP_NRM
 
 config ARCH_RISCV_INTXCPT_EXTENSIONS
 	bool "RISC-V Integer Context Extensions"
@@ -955,6 +963,9 @@ source "arch/risc-v/src/eic7700x/Kconfig"
 endif
 if ARCH_CHIP_RP23XX_RV
 source "arch/risc-v/src/rp23xx-rv/Kconfig"
+endif
+if ARCH_CHIP_NRM
+source "arch/risc-v/src/nrm/Kconfig"
 endif
 
 endif # ARCH_RISCV

@@ -1195,6 +1195,13 @@ config ARCH_BOARD_LX_CPU
 		for further information.  This board features the NXP LPC4088
 		(compatible with LPC1788) and Xilinx Spartan 6 XC6SLX9
 
+config ARCH_BOARD_NRM_HOST
+	bool "NRM host execution environment"
+	depends on ARCH_CHIP_NRM
+	---help---
+		NRM execution environment with host-provided memory
+		and external services.
+
 config ARCH_BOARD_MAIX_BIT
 	bool "Sipeed Maix Bit board"
 	depends on ARCH_CHIP_K210
@@ -3973,6 +3980,7 @@ config ARCH_BOARD
 	default "lpcxpresso-lpc1768"           if ARCH_BOARD_LPCXPRESSO
 	default "lpcxpresso-lpc54628"          if ARCH_BOARD_LPCXPRESSO_LPC54628
 	default "lx_cpu"                       if ARCH_BOARD_LX_CPU
+	default "nrm-host"                     if ARCH_BOARD_NRM_HOST
 	default "maix-bit"                     if ARCH_BOARD_MAIX_BIT
 	default "smartl-c906"                  if ARCH_BOARD_SMARTL_C906
 	default "icicle"                       if ARCH_BOARD_ICICLE_MPFS
@@ -5207,6 +5215,9 @@ source "boards/risc-v/litex/arty_a7/Kconfig"
 endif
 if ARCH_BOARD_HIFIVE_REVB
 source "boards/risc-v/fe310/hifive1-revb/Kconfig"
+endif
+if ARCH_BOARD_NRM_HOST
+source "boards/risc-v/nrm/nrm-host/Kconfig"
 endif
 if ARCH_BOARD_MAIX_BIT
 source "boards/risc-v/k210/maix-bit/Kconfig"
