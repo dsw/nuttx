@@ -68,9 +68,13 @@ ARCH_LIBCFUN(memcpy):
 
 	move	t6, a0			/* Preserve return value (dst) */
 
-	/* Small copy: size < 3*SZREG → byte-by-byte */
+	/* Small copy: NRM must copy every complete aligned word atomically. */
 
+#ifdef CONFIG_ARCH_CHIP_NRM
+	li	a3, SZREG
+#else
 	li	a3, 3*SZREG
+#endif
 	bltu	a2, a3, .Lbyte_copy
 
 	/* Align dst to SZREG boundary */
@@ -95,7 +99,13 @@ ARCH_LIBCFUN(memcpy):
 	/* Now dst (t6) is SZREG-aligned. Check if src is also aligned */
 
 	andi	a3, a1, SZREG-1
+#ifdef CONFIG_ARCH_CHIP_NRM
+	/* Different alignments: copy bytes without shift-merge. */
+
+	bnez	a3, .Lbyte_copy
+#else
 	bnez	a3, .Lunaligned
+#endif
 
 	/* === Aligned path: both src and dst are SZREG-aligned === */
 

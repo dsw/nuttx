@@ -38,8 +38,13 @@ ARCH_LIBCFUN(memset):
 
 	mv	t0, a0
 
+#ifdef CONFIG_ARCH_CHIP_NRM
+	li	t1, SZREG
+	bltu	a2, t1, .Lbyte_tail
+#else
 	li	t1, 2*SZREG
 	bleu	a2, t1, .Lbyte_tail
+#endif
 
 	andi	a1, a1, 0xff
 	slli	t1, a1, 8

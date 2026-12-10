@@ -58,8 +58,13 @@ ARCH_LIBCFUN(memmove):
 	add	t0, a0, a2
 	add	t1, a1, a2
 
+#ifdef CONFIG_ARCH_CHIP_NRM
+	li	t2, SZREG
+	bltu	a2, t2, .Lrev_byte
+#else
 	li	t2, 2*SZREG
 	bleu	a2, t2, .Lrev_byte
+#endif
 
 	andi	t2, t0, SZREG-1
 	beqz	t2, .Lrev_aligned
