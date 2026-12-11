@@ -1,0 +1,6 @@
+#ifndef __ARCH_RISCV_INCLUDE_NRM_IRQ_H
+#define __ARCH_RISCV_INCLUDE_NRM_IRQ_H
+
+#define NR_IRQS (RISCV_IRQ_MEXT + 1)
+
+#endif
