@@ -95,3 +95,5 @@ SAVEconfig
 .aider*
 imx9-norimage.img
 config.txt
+
+externs

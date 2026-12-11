@@ -1,0 +1,32 @@
+#!/bin/bash
+
+# configure this repo
+
+# **** extract the configurations from the env vars
+
+# nuttx-apps
+if test "x${NUTTX_APPS_ROOT}" == "x"; then
+    echo "must set env var NUTTX_APPS_ROOT"
+    exit 1
+fi
+
+
+# **** configure this script
+
+set -o nounset                  # exit on use of an unset var
+set -o errexit                  # exit on an error
+set -o pipefail                 # even in a pipe
+set -x                          # echo each line
+
+# **** make externs
+
+rm -rf externs
+mkdir -p externs
+
+# nuttx-apps
+rm -f ./externs/nuttx-apps-root
+ln -s ${NUTTX_APPS_ROOT} externs/nuttx-apps-root
+
+# **** run the local configuration
+
+tools/configure.sh -l -a externs/nuttx-apps-root nrm-host:nsh
