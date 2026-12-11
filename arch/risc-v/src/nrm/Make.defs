@@ -1,1 +1,22 @@
 include common/Make.defs
+
+# The NRM ELF entry point.
+
+HEAD_ASRC = nrm_head.S
+
+# NRM obtains its heap from the host rather than a fixed RAM region.
+
+CMN_CSRCS := $(filter-out riscv_allocateheap.c,$(CMN_CSRCS))
+CHIP_CSRCS += nrm_allocateheap.c
+
+# NRM machine interrupt handling.
+
+CHIP_CSRCS += nrm_irq.c
+
+# NRM host services and console output.
+
+CHIP_CSRCS += nrm_host.c nrm_serial.c
+
+# NRM machine timer initialization.
+
+CHIP_CSRCS += nrm_timerisr.c
