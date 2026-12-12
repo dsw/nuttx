@@ -96,4 +96,11 @@ SAVEconfig
 imx9-norimage.img
 config.txt
 
+**.rej
+**.orig
+Diff/*
+Hide/*
+nohup.out
+.gdbinit
+
 externs
